@@ -23,6 +23,7 @@ jobs:
   build-nginx-base:
     name: Build NGINX Base Image
     runs-on: ubuntu-latest
+    environment: dockerhub-publish  # DOCKERHUB_* live here (branch master, tag controller-v*, required reviewer)
     permissions:
       contents: read
       packages: write
@@ -194,6 +195,7 @@ jobs:
   build-support-images:
     name: Build Support Images
     runs-on: ubuntu-latest
+    environment: dockerhub-publish  # DOCKERHUB_* live here (branch master, tag controller-v*, required reviewer)
     needs: build-nginx-base  # Ensure nginx base is built first for e2e-test-echo
     permissions:
       contents: read

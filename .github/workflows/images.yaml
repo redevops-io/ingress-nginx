@@ -166,6 +166,7 @@ jobs:
       contents: write
       packages: write
     runs-on: ubuntu-latest
+    environment: dockerhub-publish  # DOCKERHUB_* live here (branch master, tag controller-v*, required reviewer)
     needs: changes
     if: |
       (github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.changes.outputs.nginx == 'true')
